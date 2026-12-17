@@ -55,3 +55,17 @@ class ClientAPI:
     def get_products(self) -> ResponseAPI:
         response = self._request(method="GET", path="/api/products", authenticated=True)
         return response
+
+    def reset_state(self) -> ResponseAPI:
+        return self._request(method="POST", path="/api/test/reset", authenticated=False)
+
+    def create_order(self, product_id: int, quantity: int) -> ResponseAPI:
+        return self._request(
+            method="POST",
+            path="/api/orders",
+            json={"product_id": product_id, "quantity": quantity},
+            authenticated=True,
+        )
+
+    def get_orders(self) -> ResponseAPI:
+        return self._request(method="GET", path="/api/orders", authenticated=True)
